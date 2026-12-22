@@ -24,3 +24,13 @@ def weighted_bce(logits: torch.Tensor, target: torch.Tensor, negative_weight: fl
     weight = positive + (1.0 - positive) * negative_weight
     loss = F.binary_cross_entropy_with_logits(logits, positive, weight=weight, reduction="none")
     return loss.sum(dim=1).mean()
+
+
+def multinomial_nll(logits: torch.Tensor, target: torch.Tensor) -> torch.Tensor:
+    """Negative multinomial log-likelihood, summed over items, averaged over users."""
+    return -(target * F.log_softmax(logits, dim=1)).sum(dim=1).mean()
+
+
+def gaussian_kl(mu: torch.Tensor, logvar: torch.Tensor) -> torch.Tensor:
+    """KL(N(mu, exp(logvar)) || N(0, I)), summed over z, averaged over users."""
+    return -0.5 * (1.0 + logvar - mu.square() - logvar.exp()).sum(dim=1).mean()

@@ -4,8 +4,8 @@ Ferhat Abbas University, Sétif 1 · 4th year Ingénieur IA · Machine Learning,
 
 **Group members:** _to be filled in_
 
-**Available now:** data pipeline, popularity (sanity check), Item-kNN, BPR-MF, DAE, evaluation, recommendations.
-**Not yet written:** Mult-VAE, plots. See [`docs/TODO.md`](docs/TODO.md).
+**Available now:** data pipeline, popularity (sanity check), Item-kNN, BPR-MF, DAE, Mult-VAE, β-annealing study, evaluation, recommendations.
+**Not yet written:** plots, report, slides. See [`docs/TODO.md`](docs/TODO.md).
 
 Planning: [functional spec](docs/functional_spec.md) · [handoff](docs/HANDOFF.md) · [TODO](docs/TODO.md)
 
@@ -34,7 +34,9 @@ python scripts/download_data.py --dataset ml-1m
 python scripts/prepare_data.py                       # add --force to rebuild
 python scripts/train_bpr_mf.py
 python scripts/train_dae.py
-python scripts/evaluate.py --checkpoint outputs/runs/<bpr_mf-run>/best.pt outputs/runs/<dae-run>/best.pt
+python scripts/train_multvae.py
+python scripts/run_beta_study.py                     # four Mult-VAE runs, validation only
+python scripts/evaluate.py --checkpoint outputs/runs/<bpr_mf-run>/best.pt outputs/runs/<dae-run>/best.pt outputs/runs/<multvae-run>/best.pt
 python scripts/recommend.py --checkpoint outputs/runs/<any-run>/best.pt --user-id 1
 ```
 
@@ -52,7 +54,8 @@ python -m pytest -q        # offline; uses small synthetic data
 | Location | Content |
 |---|---|
 | `data/processed/` | split matrices, ID mappings, `summary.json` |
-| `outputs/runs/dae-*/`, `bpr_mf-*/` | `best.pt`, `history.csv`, `summary.json`, `config.yaml`, `environment.json` |
+| `outputs/runs/dae-*/`, `bpr_mf-*/`, `multvae-*/` | `best.pt`, `history.csv`, `summary.json`, `config.yaml`, `environment.json` |
+| `outputs/runs/beta-study-*/` | `beta_study.csv`: one row per β schedule |
 | `outputs/runs/evaluate-*/` | metric table (CSV) and configuration |
 
 ## How it fits together
@@ -67,6 +70,23 @@ so it cannot simply copy its input.
 
 BPR-MF learns a short list of numbers for each user and each movie. It trains on triples: a user, a movie
 they liked and a random movie with no positive from them, and pushes the liked one to score higher.
+
+Mult-VAE turns a history into a probability distribution (a mean and a variance) instead of one fixed
+code, samples from it while training, and predicts a probability for every movie. Its loss has two parts:
+how badly it explains the user's movies, plus β times how far the distribution is from a standard normal.
+β starts at 0 and rises to 1 over 200 epochs, so the model learns to reconstruct before it is constrained.
+
+## β study
+
+| Condition | Schedule |
+|---|---|
+| E4 | linear 0 → 1 over 200 epochs |
+| E5 | fixed β = 1 |
+| E6 | linear over 100 epochs; linear to a cap of 0.2 over 200 epochs |
+
+The best checkpoint may come from any epoch, so check `beta_at_best_epoch` before describing a result
+as "annealed to 1". `final_ndcg@20` is the value at the last epoch. Edit `beta_study` in the config to
+change the conditions. One seed only shows one run; repeat with `--seed` before trusting small gaps.
 
 ## Troubleshooting
 

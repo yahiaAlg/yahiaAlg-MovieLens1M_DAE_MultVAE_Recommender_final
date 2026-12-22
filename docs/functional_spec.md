@@ -73,7 +73,7 @@ Checkpoint 2 minimum (§10): one baseline plus one advanced model, met by increm
 
 **BPR-MF.** `score = p_u · q_i`; pairwise loss on (user, positive, sampled unobserved), with L2 regularisation. One negative per positive per epoch; the loss is a batch mean.
 
-**Mult-VAE.** L2 normalise → dropout → `n → 600 → (μ 200, logvar 200)` → `z` → `200 → 600 → n`; tanh; multinomial negative log-likelihood + β·KL; posterior mean at inference. β = `min(beta_max, epoch / anneal_epochs)` with `epoch` starting at 0.
+**Mult-VAE.** L2 normalise → dropout → `n → 600 → (μ 200, logvar 200)` → `z` → `200 → 600 → n`; tanh; multinomial negative log-likelihood + β·KL; posterior mean at inference. Dropout is standard inverted dropout (kept entries are rescaled). β = `min(beta_max, epoch / anneal_epochs)` with `epoch` starting at 0, so history row 1 has β = 0 and row 201 is the first with β = 1; `anneal_epochs: 0` means fixed β = `beta_max`. Early-stopping patience is counted from that first full-β epoch.
 
 ## 7. Decisions that resolve gaps or conflicts in the source
 
@@ -95,6 +95,8 @@ Checkpoint 2 minimum (§10): one baseline plus one advanced model, met by increm
 | `scripts/download_data.py --dataset ml-1m` | FR-01 |
 | `scripts/prepare_data.py` | FR-02 to FR-07 |
 | `scripts/train_bpr_mf.py` | FR-12 |
+| `scripts/train_multvae.py` | FR-13 |
+| `scripts/run_beta_study.py` | FR-13, experiments E4 to E6 (validation only) |
 | `scripts/train_dae.py` | FR-11 |
 | `scripts/evaluate.py --split validation\|test [--checkpoint F ...]` | FR-08 to FR-10 |
 | `scripts/recommend.py --checkpoint F --user-id N` | FR-14 |

@@ -8,8 +8,9 @@ from torch import nn
 from recsys.data.dataset import ProcessedData
 from recsys.models.bpr_mf import BPRMF
 from recsys.models.dae import DenoisingAutoEncoder
+from recsys.models.multvae import MultVAE
 
-MODELS = {model.name: model for model in (DenoisingAutoEncoder, BPRMF)}
+MODELS = {model.name: model for model in (DenoisingAutoEncoder, BPRMF, MultVAE)}
 
 
 def save_checkpoint(

@@ -22,6 +22,9 @@ def config(tmp_path) -> dict:
     cfg["outputs"]["root_dir"] = str(tmp_path / "outputs")
     cfg["dae"].update(hidden_dim=16, batch_size=16, epochs=3, device="cpu")
     cfg["bpr_mf"].update(factors=8, batch_size=64, epochs=3, device="cpu")
+    cfg["multvae"].update(
+        hidden_dims=[16], latent_dim=8, batch_size=16, epochs=3, anneal_epochs=2, device="cpu"
+    )
     return cfg
 
 
