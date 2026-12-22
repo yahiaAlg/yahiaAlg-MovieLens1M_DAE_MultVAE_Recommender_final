@@ -1,0 +1,33 @@
+# Starting values, not tuned optima. Tune on validation only.
+project:
+  seed: 42
+
+data:
+  dataset: ml-1m              # ml-1m or ml-10m
+  raw_dir: data/raw
+  processed_dir: data/processed
+  feedback_mode: binary_threshold   # or "count" (all ones on MovieLens)
+  positive_rating_threshold: 4.0
+  min_user_interactions: 5
+  min_item_interactions: 5
+
+evaluation:
+  k_values: [10, 20, 50]
+  selection_k: 20             # model selection uses validation nDCG@selection_k
+
+itemknn:
+  neighbors: 100
+
+dae:
+  hidden_dim: 200
+  corruption: 0.5             # probability of hiding an input interaction
+  negative_weight: 0.2        # loss weight of unobserved items
+  batch_size: 500
+  learning_rate: 0.001
+  weight_decay: 0.0
+  epochs: 200
+  patience: 20
+  device: auto                # auto, cpu or cuda
+
+outputs:
+  root_dir: outputs

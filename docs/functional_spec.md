@@ -53,7 +53,7 @@ Checkpoint 2 minimum (§10): one baseline plus one advanced model, met by increm
 
 ## 5. Data and evaluation policy
 
-1. Order: parse → threshold → k-core → ID maps → split.
+1. Order: parse → threshold → k-core → split → ID maps (so users dropped by the split get no index).
 2. Timestamp ties are broken by movie ID. MovieLens has many ties, so this must be fixed.
 3. Users with fewer than 3 positives are excluded from the dataset and counted.
 4. The catalogue is every item left after filtering.
