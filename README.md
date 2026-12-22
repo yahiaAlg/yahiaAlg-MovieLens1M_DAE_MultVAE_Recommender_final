@@ -4,8 +4,8 @@ Ferhat Abbas University, Sétif 1 · 4th year Ingénieur IA · Machine Learning,
 
 **Group members:** _to be filled in_
 
-**Available now:** data pipeline, popularity (sanity check), Item-kNN, DAE, evaluation, recommendations.
-**Not yet written:** BPR-MF, Mult-VAE, plots. See [`docs/TODO.md`](docs/TODO.md).
+**Available now:** data pipeline, popularity (sanity check), Item-kNN, BPR-MF, DAE, evaluation, recommendations.
+**Not yet written:** Mult-VAE, plots. See [`docs/TODO.md`](docs/TODO.md).
 
 Planning: [functional spec](docs/functional_spec.md) · [handoff](docs/HANDOFF.md) · [TODO](docs/TODO.md)
 
@@ -32,9 +32,10 @@ On Linux the default PyTorch wheel includes GPU libraries and is a large downloa
 ```bash
 python scripts/download_data.py --dataset ml-1m
 python scripts/prepare_data.py                       # add --force to rebuild
+python scripts/train_bpr_mf.py
 python scripts/train_dae.py
-python scripts/evaluate.py --checkpoint outputs/runs/<dae-run>/best.pt
-python scripts/recommend.py --checkpoint outputs/runs/<dae-run>/best.pt --user-id 1
+python scripts/evaluate.py --checkpoint outputs/runs/<bpr_mf-run>/best.pt outputs/runs/<dae-run>/best.pt
+python scripts/recommend.py --checkpoint outputs/runs/<any-run>/best.pt --user-id 1
 ```
 
 `evaluate.py` uses the **validation** split. Add `--split test` only once, when all settings are frozen.
@@ -51,7 +52,7 @@ python -m pytest -q        # offline; uses small synthetic data
 | Location | Content |
 |---|---|
 | `data/processed/` | split matrices, ID mappings, `summary.json` |
-| `outputs/runs/dae-*/` | `best.pt`, `history.csv`, `config.yaml`, `environment.json` |
+| `outputs/runs/dae-*/`, `bpr_mf-*/` | `best.pt`, `history.csv`, `summary.json`, `config.yaml`, `environment.json` |
 | `outputs/runs/evaluate-*/` | metric table (CSV) and configuration |
 
 ## How it fits together
@@ -64,6 +65,9 @@ python -m pytest -q        # offline; uses small synthetic data
 The DAE hides half of a user's history at random during training and learns to rebuild all of it,
 so it cannot simply copy its input.
 
+BPR-MF learns a short list of numbers for each user and each movie. It trains on triples: a user, a movie
+they liked and a random movie with no positive from them, and pushes the liked one to score higher.
+
 ## Troubleshooting
 
 | Message | Fix |
@@ -71,5 +75,5 @@ so it cannot simply copy its input.
 | `ratings.dat not found` | run the download script first |
 | `Download failed` | download the zip in a browser and save it as `data/raw/ml-1m.zip` |
 | `already holds processed data` | add `--force` |
-| `different item mappings` | the checkpoint was trained on other processed data; retrain |
+| `different ID mappings` | the checkpoint was trained on other processed data; retrain |
 | `CUDA was requested but is not available` | use `--device cpu` |

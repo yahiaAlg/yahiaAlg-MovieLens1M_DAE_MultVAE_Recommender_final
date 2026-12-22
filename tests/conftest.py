@@ -21,6 +21,7 @@ def config(tmp_path) -> dict:
     cfg["data"]["processed_dir"] = str(tmp_path / "processed")
     cfg["outputs"]["root_dir"] = str(tmp_path / "outputs")
     cfg["dae"].update(hidden_dim=16, batch_size=16, epochs=3, device="cpu")
+    cfg["bpr_mf"].update(factors=8, batch_size=64, epochs=3, device="cpu")
     return cfg
 
 

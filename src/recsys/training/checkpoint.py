@@ -2,21 +2,27 @@
 
 from pathlib import Path
 
-import numpy as np
 import torch
+from torch import nn
 
+from recsys.data.dataset import ProcessedData
+from recsys.models.bpr_mf import BPRMF
 from recsys.models.dae import DenoisingAutoEncoder
+
+MODELS = {model.name: model for model in (DenoisingAutoEncoder, BPRMF)}
 
 
 def save_checkpoint(
-    path: Path, model: DenoisingAutoEncoder, item_ids: np.ndarray, epoch: int, metric: float
+    path: Path, model: nn.Module, data: ProcessedData, epoch: int, metric: float
 ) -> None:
     """Save weights together with what is needed to rebuild and verify the model."""
     torch.save(
         {
+            "model": model.name,
             "state_dict": model.state_dict(),
             "model_config": model.config,
-            "item_ids": item_ids.tolist(),
+            "user_ids": data.user_ids.tolist(),
+            "item_ids": data.item_ids.tolist(),
             "epoch": epoch,
             "validation_metric": metric,
         },
@@ -24,11 +30,14 @@ def save_checkpoint(
     )
 
 
-def load_dae(path: str | Path, item_ids: np.ndarray, device: str = "cpu") -> DenoisingAutoEncoder:
-    """Rebuild a DAE and check that it matches the dataset's item mapping."""
+def load_model(path: str | Path, data: ProcessedData, device: str = "cpu") -> nn.Module:
+    """Rebuild a saved model and check that it matches the dataset's ID mappings."""
     saved = torch.load(path, map_location=device, weights_only=True)
-    if saved["item_ids"] != item_ids.tolist():
-        raise ValueError("Checkpoint and processed data use different item mappings")
-    model = DenoisingAutoEncoder(**saved["model_config"])
+    if (
+        saved["item_ids"] != data.item_ids.tolist()
+        or saved["user_ids"] != data.user_ids.tolist()
+    ):
+        raise ValueError("Checkpoint and processed data use different ID mappings")
+    model = MODELS[saved["model"]](**saved["model_config"])
     model.load_state_dict(saved["state_dict"])
     return model.to(device).eval()

@@ -1,4 +1,4 @@
-"""CLI: show top-N movies for one user with a trained DAE."""
+"""CLI: show top-N movies for one user with a trained model."""
 
 import argparse
 import sys
@@ -6,7 +6,7 @@ import sys
 from recsys.config import load_config
 from recsys.data.dataset import load_processed
 from recsys.recommendation.recommend import recommend_for_user
-from recsys.training.checkpoint import load_dae
+from recsys.training.checkpoint import load_model
 
 
 def main() -> int:
@@ -21,7 +21,7 @@ def main() -> int:
     try:
         config = load_config(args.config)
         data = load_processed(args.processed_dir or config["data"]["processed_dir"])
-        model = load_dae(args.checkpoint, data.item_ids)
+        model = load_model(args.checkpoint, data)
         results = recommend_for_user(model, args.user_id, data, args.k)
     except (ValueError, OSError, RuntimeError) as error:
         print(f"Error: {error}", file=sys.stderr)

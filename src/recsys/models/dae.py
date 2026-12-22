@@ -10,6 +10,8 @@ from torch.nn import functional as F
 class DenoisingAutoEncoder(nn.Module):
     """Encode a corrupted user history and reconstruct one logit per item."""
 
+    name = "dae"
+
     def __init__(self, n_items: int, hidden_dim: int = 200, corruption: float = 0.5) -> None:
         """Create a one-hidden-layer encoder and decoder."""
         super().__init__()

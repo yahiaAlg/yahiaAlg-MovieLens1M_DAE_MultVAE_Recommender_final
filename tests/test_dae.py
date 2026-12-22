@@ -6,7 +6,7 @@ import torch
 
 from recsys.models.dae import DenoisingAutoEncoder
 from recsys.recommendation.recommend import recommend_for_user
-from recsys.training.checkpoint import load_dae
+from recsys.training.checkpoint import load_model
 from recsys.training.losses import weighted_bce
 from recsys.training.trainer import train_dae
 
@@ -38,8 +38,8 @@ def test_loss_down_weights_unobserved_items():
 
 def test_train_reload_and_recommend(config, data):
     result = train_dae(data, config)
-    first = load_dae(result["checkpoint"], data.item_ids)
-    second = load_dae(result["checkpoint"], data.item_ids)
+    first = load_model(result["checkpoint"], data)
+    second = load_model(result["checkpoint"], data)
     users = np.arange(5)
     np.testing.assert_array_equal(
         first.score(users, data.train[users]), second.score(users, data.train[users])

@@ -1,4 +1,4 @@
-"""CLI: compare popularity, Item-kNN and (optionally) a trained DAE."""
+"""CLI: compare popularity, Item-kNN and any trained checkpoints."""
 
 import argparse
 import sys
@@ -12,7 +12,7 @@ from recsys.data.dataset import load_processed
 from recsys.evaluation.evaluator import evaluate
 from recsys.models.itemknn import ItemKNN
 from recsys.models.popularity import Popularity
-from recsys.training.checkpoint import load_dae
+from recsys.training.checkpoint import load_model
 from recsys.training.trainer import new_run_dir
 
 
@@ -22,7 +22,8 @@ def main() -> int:
     parser.add_argument("--config", default="configs/default.yaml")
     parser.add_argument("--processed-dir")
     parser.add_argument("--output-dir")
-    parser.add_argument("--checkpoint", help="DAE checkpoint (best.pt)")
+    parser.add_argument("--checkpoint", nargs="+", default=[],
+                        help="one or more trained models (best.pt)")
     parser.add_argument("--split", choices=["validation", "test"], default="validation",
                         help="use 'test' only once, after all settings are frozen")
     args = parser.parse_args()
@@ -35,8 +36,8 @@ def main() -> int:
             "popularity (sanity)": lambda: Popularity().fit(data.train),
             f"item-knn (k={neighbors})": lambda: ItemKNN(neighbors).fit(data.train),
         }
-        if args.checkpoint:
-            builders["dae"] = lambda: load_dae(args.checkpoint, data.item_ids)
+        for path in args.checkpoint:
+            builders[path] = lambda path=path: load_model(path, data)
         rows = []
         for name, build in builders.items():
             started = time.perf_counter()
@@ -44,10 +45,12 @@ def main() -> int:
             built = time.perf_counter()
             metrics = evaluate(model, data, args.split, config["evaluation"]["k_values"])
             rows.append(
-                {"model": name, "split": args.split, "dataset": config["data"]["dataset"],
+                {"model": getattr(model, "name", name), "split": args.split,
+                 "dataset": config["data"]["dataset"],
                  "seed": config["project"]["seed"], **metrics,
                  "fit_or_load_seconds": built - started,
-                 "evaluation_seconds": time.perf_counter() - built}
+                 "evaluation_seconds": time.perf_counter() - built,
+                 "checkpoint": name if name in args.checkpoint else ""}
             )
         table = pd.DataFrame(rows)
         table.to_csv(run_dir / f"metrics_{args.split}.csv", index=False)

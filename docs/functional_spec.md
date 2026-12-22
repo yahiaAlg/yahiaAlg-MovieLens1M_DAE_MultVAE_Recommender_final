@@ -71,7 +71,7 @@ Checkpoint 2 minimum (§10): one baseline plus one advanced model, met by increm
 
 **DAE.** `x → Bernoulli mask (training only) → L2 normalise → Linear(n, h) → tanh → Linear(h, n)`. Target: the uncorrupted `x`. Loss: binary cross-entropy on logits over all items, weight 1 for positives and `negative_weight` for unobserved items, summed over items and averaged over users. Unobserved items are not proven dislikes, which is why they get less weight.
 
-**BPR-MF.** `score = p_u · q_i`; pairwise loss on (user, positive, sampled unobserved), with L2 regularisation.
+**BPR-MF.** `score = p_u · q_i`; pairwise loss on (user, positive, sampled unobserved), with L2 regularisation. One negative per positive per epoch; the loss is a batch mean.
 
 **Mult-VAE.** L2 normalise → dropout → `n → 600 → (μ 200, logvar 200)` → `z` → `200 → 600 → n`; tanh; multinomial negative log-likelihood + β·KL; posterior mean at inference. β = `min(beta_max, epoch / anneal_epochs)` with `epoch` starting at 0.
 
@@ -94,8 +94,9 @@ Checkpoint 2 minimum (§10): one baseline plus one advanced model, met by increm
 |---|---|
 | `scripts/download_data.py --dataset ml-1m` | FR-01 |
 | `scripts/prepare_data.py` | FR-02 to FR-07 |
+| `scripts/train_bpr_mf.py` | FR-12 |
 | `scripts/train_dae.py` | FR-11 |
-| `scripts/evaluate.py --split validation\|test [--checkpoint F]` | FR-08 to FR-10 |
+| `scripts/evaluate.py --split validation\|test [--checkpoint F ...]` | FR-08 to FR-10 |
 | `scripts/recommend.py --checkpoint F --user-id N` | FR-14 |
 
 ## 9. Open questions for the team

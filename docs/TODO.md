@@ -44,7 +44,7 @@ Critical path: data → evaluator → models → frozen test run → report. Par
 | [~] | T05 | Popularity and Item-kNN | B | T04 | 2 h | validation table on ML-1M |
 | [~] | T06 | DAE, training loop, checkpoint | B | T04 | 4 h | reload works; validation result on ML-1M |
 | [~] | T07 | `recommend.py` demo | B | T06 | 1 h | unseen titles listed for a user |
-| [ ] | T08 | BPR-MF | A | T04 | 4 h | runs through the same evaluator |
+| [x] | T08 | BPR-MF | A | T04 | 4 h | runs through the same evaluator |
 | [ ] | T09 | Mult-VAE, KL, β schedule | B | T06 | 6 h | gradient and schedule tests pass |
 | [ ] | T10 | Tuning on validation | A+B | T05–T09 | 6 h + compute | configs frozen |
 | [ ] | T11 | β study (E4, E5, E6) | B | T09 | 3 h + compute | table and plot |

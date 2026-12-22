@@ -4,7 +4,7 @@ from pathlib import Path
 
 import yaml
 
-REQUIRED_SECTIONS = ("project", "data", "evaluation", "itemknn", "dae", "outputs")
+REQUIRED_SECTIONS = ("project", "data", "evaluation", "itemknn", "bpr_mf", "dae", "outputs")
 
 
 def load_config(path: str | Path) -> dict:
