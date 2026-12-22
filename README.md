@@ -11,21 +11,30 @@ Planning: [functional spec](docs/functional_spec.md) · [handoff](docs/HANDOFF.m
 
 ## Install
 
-Needs Python 3.12 or later. Run from the repository root.
+Needs Python 3.12 or later (on macOS, an Apple-silicon Mac). From the repository root:
 
 ```bash
-# Linux / macOS
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
+python scripts/setup_venv.py                 # creates .venv, installs everything, adds a notebook kernel
+python scripts/setup_venv.py --gpu           # Windows with an NVIDIA GPU (CUDA 13.2 build)
 ```
 
-```powershell
-# Windows PowerShell
-python -m venv .venv; .venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+On Windows the plain PyTorch package is CPU only. On Linux it includes the GPU libraries and is a large download.
+The CUDA 13 build needs a recent NVIDIA driver and does not support older cards; if the script ends with
+`GPU: False`, train on Colab or on the CPU.
+Then activate the environment:
+
+```bash
+source .venv/bin/activate          # Linux / macOS
+.venv\Scripts\Activate.ps1         # Windows PowerShell
 ```
 
-On Linux the default PyTorch wheel includes GPU libraries and is a large download.
+If PowerShell blocks activation, use `.venv\Scripts\python` in place of `python`.
+
+| File | Used for |
+|---|---|
+| `requirements.txt` | pinned versions for scripts and tests |
+| `requirements-notebook.txt` | the same plus Jupyter, for the notebook on your computer |
+| `requirements-colab.txt` | lower bounds for Colab, which keeps its own PyTorch |
 
 ## Run
 
@@ -54,8 +63,8 @@ python scripts/run_experiments.py                    # add --reuse to keep finis
 [`notebooks/project11_multvae_dae.ipynb`](notebooks/project11_multvae_dae.ipynb) goes through the project step by step.
 
 - **Colab:** open the notebook, choose *Runtime → Change runtime type → T4 GPU*, run the cells in order
-  and upload `project11-recsys.zip` when step 1 asks. Set `USE_DRIVE = True` to keep runs between sessions.
-- **Local:** `pip install jupyter`, then `jupyter notebook notebooks/project11_multvae_dae.ipynb`.
+  and upload `project11-recsys.zip` when step 1 asks. Step 2 installs any missing library. Set `USE_DRIVE = True` to keep runs between sessions.
+- **Local:** after `scripts/setup_venv.py`, run `python -m jupyter lab notebooks/project11_multvae_dae.ipynb` in the activated environment.
 
 Scripts and notebook use the GPU when there is one (`device: auto`). CPU and GPU results differ slightly.
 

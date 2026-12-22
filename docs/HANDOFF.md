@@ -40,7 +40,8 @@ If code and spec disagree, fix one of them in the same commit.
 
 ## Environment
 
-Python 3.12 or later; developed on 3.13. Versions are pinned in `requirements.txt`.
+Python 3.12 or later; developed on 3.13. Versions are pinned in `requirements.txt`; set up with `python scripts/setup_venv.py`.
+Colab uses `requirements-colab.txt`.
 The commits use a placeholder author; set your own name and e-mail with `git config`.
 
 ## Repository map

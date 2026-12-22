@@ -1,0 +1,9 @@
+# For Google Colab. Lower bounds only: pip keeps Colab's own versions, including its
+# GPU build of PyTorch, and installs just what is missing or too old.
+torch>=2.4
+numpy>=2.0
+scipy>=1.14
+pandas>=2.2
+matplotlib>=3.8
+PyYAML>=6.0
+pytest>=8.0
