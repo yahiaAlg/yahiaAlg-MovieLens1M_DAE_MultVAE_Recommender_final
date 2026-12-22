@@ -5,7 +5,15 @@ Read this first, then `functional_spec.md` and `TODO.md`.
 ## State (22 December 2026)
 
 <!-- STATE -->
-Planning documents written. No code yet.
+- Increments 1–3 written: data pipeline, evaluator, popularity, Item-kNN, DAE, CLI.
+- 18 tests pass. The CLI chain runs end to end on synthetic data.
+- **Not yet run on real MovieLens** (GroupLens was not reachable from the development workspace), so there are no results.
+- Next: run the README commands on ML-1M and check `summary.json`; then BPR-MF (T08) and Mult-VAE (T09).
+
+Known limitations:
+- A movie the user rated below 4 is not a positive, so it can still be recommended.
+- The DAE's defaults (`negative_weight`, corruption, hidden size) are untuned.
+- Item-kNN builds a dense item × item matrix; check memory before using ML-10M.
 <!-- /STATE -->
 
 ## How we work: one increment at a time
