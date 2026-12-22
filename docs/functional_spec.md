@@ -97,6 +97,8 @@ Checkpoint 2 minimum (§10): one baseline plus one advanced model, met by increm
 | `scripts/train_bpr_mf.py` | FR-12 |
 | `scripts/train_multvae.py` | FR-13 |
 | `scripts/run_beta_study.py` | FR-13, experiments E4 to E6 (validation only) |
+| `scripts/run_experiments.py [--split] [--reuse]` | all models, β study, table with size and latency, figures |
+| `notebooks/project11_multvae_dae.ipynb` | the same steps, documented cell by cell |
 | `scripts/train_dae.py` | FR-11 |
 | `scripts/evaluate.py --split validation\|test [--checkpoint F ...]` | FR-08 to FR-10 |
 | `scripts/recommend.py --checkpoint F --user-id N` | FR-14 |

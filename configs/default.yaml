@@ -59,3 +59,4 @@ beta_study:                   # each entry overrides keys of the multvae section
 
 outputs:
   root_dir: outputs
+  log_every: 1                # print every n-th epoch (history.csv keeps all)

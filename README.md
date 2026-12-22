@@ -2,10 +2,10 @@
 
 Ferhat Abbas University, Sétif 1 · 4th year Ingénieur IA · Machine Learning, Recommendation Systems 2026–2027
 
-**Group members:** _to be filled in_
+**Group 1:** Mansouri Nour El Houda Serine (leader), Benhah Yahia
 
-**Available now:** data pipeline, popularity (sanity check), Item-kNN, BPR-MF, DAE, Mult-VAE, β-annealing study, evaluation, recommendations.
-**Not yet written:** plots, report, slides. See [`docs/TODO.md`](docs/TODO.md).
+**Available now:** data pipeline, popularity (sanity check), Item-kNN, BPR-MF, DAE, Mult-VAE, β-annealing study, experiment suite with plots, latency and size, notebook (CPU or GPU), evaluation, recommendations.
+**Not yet written:** report, slides. See [`docs/TODO.md`](docs/TODO.md).
 
 Planning: [functional spec](docs/functional_spec.md) · [handoff](docs/HANDOFF.md) · [TODO](docs/TODO.md)
 
@@ -43,6 +43,22 @@ python scripts/recommend.py --checkpoint outputs/runs/<any-run>/best.pt --user-i
 `evaluate.py` uses the **validation** split. Add `--split test` only once, when all settings are frozen.
 Every script accepts `--help`. Settings are in [`configs/default.yaml`](configs/default.yaml).
 
+One command for training, the β study, the comparison table and the figures:
+
+```bash
+python scripts/run_experiments.py                    # add --reuse to keep finished runs
+```
+
+## Notebook
+
+[`notebooks/project11_multvae_dae.ipynb`](notebooks/project11_multvae_dae.ipynb) goes through the project step by step.
+
+- **Colab:** open the notebook, choose *Runtime → Change runtime type → T4 GPU*, run the cells in order
+  and upload `project11-recsys.zip` when step 1 asks. Set `USE_DRIVE = True` to keep runs between sessions.
+- **Local:** `pip install jupyter`, then `jupyter notebook notebooks/project11_multvae_dae.ipynb`.
+
+Scripts and notebook use the GPU when there is one (`device: auto`). CPU and GPU results differ slightly.
+
 ## Test
 
 ```bash
@@ -56,6 +72,7 @@ python -m pytest -q        # offline; uses small synthetic data
 | `data/processed/` | split matrices, ID mappings, `summary.json` |
 | `outputs/runs/dae-*/`, `bpr_mf-*/`, `multvae-*/` | `best.pt`, `history.csv`, `summary.json`, `config.yaml`, `environment.json` |
 | `outputs/runs/beta-study-*/` | `beta_study.csv`: one row per β schedule |
+| `outputs/runs/experiments-*/` | comparison table with size and latency, figures, configuration |
 | `outputs/runs/evaluate-*/` | metric table (CSV) and configuration |
 
 ## How it fits together
