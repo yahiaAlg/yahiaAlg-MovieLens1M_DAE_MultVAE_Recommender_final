@@ -5,7 +5,7 @@ Ferhat Abbas University, Sétif 1 · 4th year Ingénieur IA · Machine Learning,
 **Group 1:** Mansouri Nour El Houda Serine (leader), Benhah Yahia
 
 **Available now:** data pipeline, popularity (sanity check), Item-kNN, BPR-MF, DAE, Mult-VAE, β-annealing study, experiment suite with plots, latency and size, notebook (CPU or GPU), evaluation, recommendations.
-**Not yet written:** report, slides. See [`docs/TODO.md`](docs/TODO.md).
+**Drafted:** final report. **Not yet written:** technical documentation, slides. See [`docs/TODO.md`](docs/TODO.md).
 
 Planning: [functional spec](docs/functional_spec.md) · [handoff](docs/HANDOFF.md) · [TODO](docs/TODO.md)
 

@@ -2,20 +2,21 @@
 
 Read this first, then `functional_spec.md` and `TODO.md`.
 
-## State (22 December 2026)
+## State (23 December 2026)
 
 <!-- STATE -->
-- Increments 1–6 written: data pipeline, evaluator, popularity, Item-kNN, DAE, BPR-MF, Mult-VAE, β study, experiment suite (plots, latency, size), notebook, CLI. All required models exist.
-- 35 tests pass. The notebook runs top to bottom on synthetic data on CPU; **its GPU path has not been run**. The CLI chain runs end to end on synthetic data.
-- **Not yet run on real MovieLens** (GroupLens was not reachable from the development workspace), so there are no results.
-- Next: run the README commands on ML-1M and check `summary.json`; then tune on validation (T10) and run the notebook or `run_experiments.py` (T11, T12). Then increment 7: documentation, report, slides.
-- Speed check on random data of ML-1M size (2 CPU cores): about 1 s per epoch for DAE and BPR-MF.
-- Mult-VAE on random ML-1M-sized data (1 CPU core): about 2 s training plus 2 s validation per epoch.
+- Increments 1–6 written. All required models exist.
+- Run on MovieLens 1M on a Colab GPU on 22 December (seed 42): training, β study, validation and test tables, figures. Outputs are in `outputs/runs/` (not in Git); copies of tables and figures in `checkpoint2/results/`.
+- Final report draft is in `docs/`. See `PROJECT_SUMMARY.md` for results.
+- Checkpoint 1 and 2 materials are in `checkpoint1/` and `checkpoint2/`; slides are in Gamma.
+- 35 tests pass (23 December, CPU). All saved checkpoints load. `checkpoint2/demo.py` was run on stand-in data only.
+- Next: run the demo on real MovieLens, confirm the task split, then technical documentation and defense slides.
 
 Known limitations:
 - A movie the user rated below 4 is not a positive, so it can still be recommended.
 - DAE, BPR-MF and Mult-VAE defaults are untuned.
-- The beta study and comparison use one seed.
+- The beta study and comparison use one seed. The β = 0.2 model was not evaluated on test.
+- Test has been run once; judge later tuning on validation.
 - Reusing runs compares settings, not code: retrain after code changes.
 - Item-kNN builds a dense item × item matrix; check memory before using ML-10M.
 <!-- /STATE -->
